@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 
 const pageTitles: { [key: string]: string } = {
+  '/dashboard': 'Dashboard',
   '/restaurants': 'Find Restaurants',
   '/recipes': 'Recipe Suggestions',
   '/checker': 'Ingredient Checker',
