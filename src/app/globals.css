@@ -24,6 +24,7 @@
     --input: 60 5.9% 90%;
     --ring: 145 58% 55%;
     --radius: 0.5rem;
+    --sidebar-background: 50 66% 86%;
   }
   .dark {
     --background: 20 14.3% 4.1%;
@@ -45,6 +46,7 @@
     --border: 12 6.5% 15.1%;
     --input: 12 6.5% 15.1%;
     --ring: 145 58% 55%;
+    --sidebar-background: 10 10% 10%;
   }
 }
 

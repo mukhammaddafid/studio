@@ -26,7 +26,7 @@ export function AppSidebar() {
   const pathname = usePathname();
 
   return (
-    <Sidebar>
+    <Sidebar variant="inset">
       <SidebarRail />
       <SidebarHeader>
         <Link href="/restaurants" className="flex items-center gap-2">
