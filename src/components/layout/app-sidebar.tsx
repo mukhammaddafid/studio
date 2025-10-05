@@ -38,8 +38,8 @@ export function AppSidebar() {
       <SidebarRail />
       <SidebarHeader>
         <Link href="/restaurants" className="flex items-center gap-2">
-          <ChefHat className="h-8 w-8 text-primary" />
-          <h2 className="text-xl font-headline font-bold">KawanMakan</h2>
+          <ChefHat className="h-8 w-8 text-primary shrink-0" />
+          <h2 className="text-xl font-headline font-bold group-data-[collapsible=icon]:hidden">KawanMakan</h2>
         </Link>
       </SidebarHeader>
       <SidebarContent>
