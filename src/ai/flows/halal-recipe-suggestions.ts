@@ -47,7 +47,7 @@ Cuisine Type: {{#if cuisineType}}{{{cuisineType}}}{{else}}Any{{/if}}
 
 Recipe Name:
 Ingredients:
-Instructions:`,,
+Instructions:`,
 });
 
 const generateHalalRecipeFlow = ai.defineFlow(
