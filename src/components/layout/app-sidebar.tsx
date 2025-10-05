@@ -1,0 +1,53 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import {
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+} from '@/components/ui/sidebar';
+import { Utensils, BookOpen, ScanLine, UserCircle, ChefHat } from 'lucide-react';
+
+const navItems = [
+  { href: '/restaurants', label: 'Restaurants', icon: Utensils },
+  { href: '/recipes', label: 'Recipes', icon: BookOpen },
+  { href: '/checker', label: 'Checker', icon: ScanLine },
+  { href: '/profile', label: 'Profile', icon: UserCircle },
+];
+
+export function AppSidebar() {
+  const pathname = usePathname();
+
+  return (
+    <Sidebar>
+      <SidebarHeader>
+        <Link href="/restaurants" className="flex items-center gap-2">
+          <ChefHat className="h-8 w-8 text-primary" />
+          <h2 className="text-xl font-headline font-bold">KawanMakan</h2>
+        </Link>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarMenu>
+          {navItems.map((item) => (
+            <SidebarMenuItem key={item.href}>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname.startsWith(item.href)}
+                tooltip={{ children: item.label }}
+              >
+                <Link href={item.href}>
+                  <item.icon />
+                  <span>{item.label}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarContent>
+    </Sidebar>
+  );
+}

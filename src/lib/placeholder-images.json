@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "restaurant-1",
+      "description": "A bustling Malaysian restaurant interior",
+      "imageUrl": "https://images.unsplash.com/photo-1701156390935-152868cd2c3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYWxheXNpYW4lMjByZXN0YXVyYW50fGVufDB8fHx8MTc1OTY4NjgxN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "malaysian restaurant"
+    },
+    {
+      "id": "restaurant-2",
+      "description": "Platter of Middle Eastern food",
+      "imageUrl": "https://images.unsplash.com/photo-1682989356958-379cb4ae8cc4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtaWRkbGUlMjBlYXN0ZXJuJTIwZm9vZHxlbnwwfHx8fDE3NTk2ODY4MTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "middle eastern food"
+    },
+    {
+      "id": "restaurant-3",
+      "description": "A modern cafe with patrons",
+      "imageUrl": "https://images.unsplash.com/photo-1611653682161-f58ba65ead46?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtb2Rlcm4lMjBjYWZlfGVufDB8fHx8MTc1OTY4MzMwMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern cafe"
+    },
+    {
+      "id": "restaurant-4",
+      "description": "An Indian thali with various dishes",
+      "imageUrl": "https://images.unsplash.com/photo-1542367592-8849eb950fd8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxpbmRpYW4lMjBmb29kfGVufDB8fHx8MTc1OTY2MTA3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "indian food"
+    },
+    {
+      "id": "restaurant-5",
+      "description": "A bowl of Vietnamese pho",
+      "imageUrl": "https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx2aWV0bmFtZXNlJTIwZm9vZHxlbnwwfHx8fDE3NTk2ODY4MTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vietnamese food"
+    },
+    {
+      "id": "restaurant-6",
+      "description": "A cozy italian restaurant setting",
+      "imageUrl": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxpdGFsaWFuJTIwcmVzdGF1cmFudHxlbnwwfHx8fDE3NTk2MzY4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "italian restaurant"
+    }
+  ]
 }
