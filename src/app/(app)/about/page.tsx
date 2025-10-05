@@ -21,12 +21,12 @@ export default function AboutPage() {
           <div className="grid md:grid-cols-2 gap-6 text-center">
             <div className="border rounded-lg p-4 bg-background">
                 <Heart className="h-8 w-8 mx-auto text-primary mb-2"/>
-                <h4 className="font-semibold font-headline">Misi Kami</h4>
+                <h4 className="font-semibold font-headline">Prioritas</h4>
                 <p className="text-sm text-muted-foreground">Menyediakan platform yang komprehensif, andal, dan ramah pengguna untuk menemukan restoran, resep, dan informasi bahan makanan halal.</p>
             </div>
              <div className="border rounded-lg p-4 bg-background">
                 <Smile className="h-8 w-8 mx-auto text-primary mb-2"/>
-                <h4 className="font-semibold font-headline">Visi Kami</h4>
+                <h4 className="font-semibold font-headline">Visi</h4>
                 <p className="text-sm text-muted-foreground">Menjadi aplikasi gaya hidup halal nomor satu yang memberdayakan komunitas untuk membuat pilihan bersantap yang tepat dan percaya diri.</p>
             </div>
           </div>
