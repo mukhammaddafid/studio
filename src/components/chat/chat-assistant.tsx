@@ -16,6 +16,7 @@ import { intelligentChatAssistant } from '@/ai/flows/intelligent-chat-assistant'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Send, Loader2, ChefHat, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import ReactMarkdown from 'react-markdown';
 
 type Message = {
   id: number;
@@ -25,7 +26,7 @@ type Message = {
 
 export function ChatAssistant({ open, onOpenChange }: { open: boolean, onOpenChange: (open: boolean) => void }) {
   const [messages, setMessages] = useState<Message[]>([
-    { id: 1, role: 'assistant', content: "Salam! I'm your halal food assistant. How can I help you today? Ask me for recommendations or restaurant details." }
+    { id: 1, role: 'assistant', content: "Salam! Saya KawanMakan AI. Ada yang bisa saya bantu? Tanyakan tentang restoran, resep, atau bahan makanan." }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -53,7 +54,7 @@ export function ChatAssistant({ open, onOpenChange }: { open: boolean, onOpenCha
       const assistantMessage: Message = { id: Date.now() + 1, role: 'assistant', content: response.response };
       setMessages(prev => [...prev, assistantMessage]);
     } catch (error) {
-      const errorMessage: Message = { id: Date.now() + 1, role: 'assistant', content: 'Sorry, I encountered an error. Please try again.' };
+      const errorMessage: Message = { id: Date.now() + 1, role: 'assistant', content: 'Maaf, terjadi kesalahan. Silakan coba lagi.' };
       setMessages(prev => [...prev, errorMessage]);
       console.error(error);
     } finally {
@@ -65,8 +66,8 @@ export function ChatAssistant({ open, onOpenChange }: { open: boolean, onOpenCha
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className="flex flex-col w-full sm:max-w-md">
         <SheetHeader>
-          <SheetTitle className="font-headline">Intelligent Assistant</SheetTitle>
-          <SheetDescription>Your AI-powered guide for all things halal.</SheetDescription>
+          <SheetTitle className="font-headline">Asisten Cerdas</SheetTitle>
+          <SheetDescription>Panduan AI Anda untuk semua hal tentang makanan halal.</SheetDescription>
         </SheetHeader>
         <ScrollArea className="flex-1 my-4 -mr-4" ref={scrollAreaRef}>
           <div className="space-y-6 pr-4">
@@ -77,8 +78,8 @@ export function ChatAssistant({ open, onOpenChange }: { open: boolean, onOpenCha
                     <AvatarFallback><ChefHat className="h-5 w-5" /></AvatarFallback>
                   </Avatar>
                 )}
-                <div className={cn('max-w-[80%] rounded-lg p-3 text-sm shadow-sm', message.role === 'assistant' ? 'bg-card' : 'bg-primary text-primary-foreground')}>
-                  {message.content}
+                <div className={cn('prose prose-sm max-w-[80%] rounded-lg p-3 shadow-sm', message.role === 'assistant' ? 'bg-card' : 'bg-primary text-primary-foreground prose-invert')}>
+                  <ReactMarkdown>{message.content}</ReactMarkdown>
                 </div>
                 {message.role === 'user' && (
                   <Avatar className="h-8 w-8 flex-shrink-0">
@@ -110,7 +111,7 @@ export function ChatAssistant({ open, onOpenChange }: { open: boolean, onOpenCha
             <Input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about halal food..."
+              placeholder="Tanya tentang makanan halal..."
               disabled={isLoading}
             />
             <Button type="submit" size="icon" disabled={isLoading}>

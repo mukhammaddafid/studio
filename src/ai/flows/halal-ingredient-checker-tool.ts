@@ -21,9 +21,17 @@ const HalalIngredientCheckerToolOutputSchema = z.object({
 });
 export type HalalIngredientCheckerToolOutput = z.infer<typeof HalalIngredientCheckerToolOutputSchema>;
 
-export async function halalIngredientCheckerTool(input: HalalIngredientCheckerToolInput): Promise<HalalIngredientCheckerToolOutput> {
-  return halalIngredientCheckerToolFlow(input);
-}
+export const halalIngredientCheckerTool = ai.defineTool(
+    {
+        name: 'halalIngredientChecker',
+        description: 'Checks if a given food ingredient is halal, haram, or mashbooh (doubtful).',
+        inputSchema: HalalIngredientCheckerToolInputSchema,
+        outputSchema: HalalIngredientCheckerToolOutputSchema
+    },
+    async (input) => {
+        return halalIngredientCheckerToolFlow(input);
+    }
+)
 
 const prompt = ai.definePrompt({
   name: 'halalIngredientCheckerToolPrompt',

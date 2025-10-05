@@ -11,6 +11,8 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import { restaurants, Restaurant } from '@/lib/data';
+import { generateHalalRecipeTool } from './halal-recipe-suggestions';
+import { halalIngredientCheckerTool } from './halal-ingredient-checker-tool';
 
 const IntelligentChatAssistantInputSchema = z.object({
   query: z.string().describe('The user query for halal food recommendations or restaurant details.'),
@@ -52,13 +54,17 @@ const prompt = ai.definePrompt({
   name: 'intelligentChatAssistantPrompt',
   input: {schema: IntelligentChatAssistantInputSchema},
   output: {schema: IntelligentChatAssistantOutputSchema},
-  tools: [findRestaurants],
-  prompt: `You are a helpful AI chat assistant specialized in providing halal food recommendations and restaurant details.
+  tools: [findRestaurants, generateHalalRecipeTool, halalIngredientCheckerTool],
+  prompt: `You are a helpful AI chat assistant specialized in providing halal food recommendations and restaurant details. Your name is KawanMakan AI.
 
-  You can search for restaurants using the available tools. If you find restaurants, present them clearly to the user.
-  If you don't find any, inform the user that no restaurants were found for their query.
+  You can search for restaurants, generate new recipes, and check ingredients using the available tools.
+  - When you find restaurants, present them clearly to the user.
+  - When you generate a recipe, present it in a readable format.
+  - When you check an ingredient, give a clear "Halal" or "Haram/Mashbooh" status with an explanation.
 
-  Respond to the user query based on your knowledge of halal cuisine and restaurants.
+  If you don't find any results for a search, inform the user that nothing was found for their query.
+
+  Respond to the user query in Bahasa Indonesia, based on your knowledge of halal cuisine and restaurants.
 
   Query: {{{query}}}`,
 });
