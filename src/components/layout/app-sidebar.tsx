@@ -9,11 +9,9 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  useSidebar,
-  SidebarFooter,
+  SidebarRail,
 } from '@/components/ui/sidebar';
-import { Utensils, BookOpen, ScanLine, UserCircle, ChefHat, LayoutDashboard, Info, ChevronsRightLeft } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Utensils, BookOpen, ScanLine, UserCircle, ChefHat, LayoutDashboard, Info } from 'lucide-react';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -26,10 +24,10 @@ const navItems = [
 
 export function AppSidebar() {
   const pathname = usePathname();
-  const { toggleSidebar, state } = useSidebar();
 
   return (
     <Sidebar>
+      <SidebarRail />
       <SidebarHeader>
         <Link href="/restaurants" className="flex items-center gap-2">
           <ChefHat className="h-8 w-8 text-primary" />
@@ -54,16 +52,6 @@ export function AppSidebar() {
           ))}
         </SidebarMenu>
       </SidebarContent>
-      <SidebarFooter>
-        <SidebarMenu>
-            <SidebarMenuItem>
-                <SidebarMenuButton onClick={() => toggleSidebar()} tooltip={{ children: state === 'expanded' ? 'Ringkas' : 'Perlebar' }}>
-                    <ChevronsRightLeft />
-                    <span>{state === 'expanded' ? 'Ringkas' : 'Perlebar'}</span>
-                </SidebarMenuButton>
-            </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarFooter>
     </Sidebar>
   );
 }
