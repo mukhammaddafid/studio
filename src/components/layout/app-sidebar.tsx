@@ -9,8 +9,11 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  useSidebar,
+  SidebarFooter,
 } from '@/components/ui/sidebar';
-import { Utensils, BookOpen, ScanLine, UserCircle, ChefHat, LayoutDashboard, Info } from 'lucide-react';
+import { Utensils, BookOpen, ScanLine, UserCircle, ChefHat, LayoutDashboard, Info, ChevronsRightLeft } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -23,6 +26,7 @@ const navItems = [
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const { toggleSidebar, state } = useSidebar();
 
   return (
     <Sidebar>
@@ -50,6 +54,16 @@ export function AppSidebar() {
           ))}
         </SidebarMenu>
       </SidebarContent>
+      <SidebarFooter>
+        <SidebarMenu>
+            <SidebarMenuItem>
+                <SidebarMenuButton onClick={() => toggleSidebar()} tooltip={{ children: state === 'expanded' ? 'Collapse' : 'Expand' }}>
+                    <ChevronsRightLeft />
+                    <span>{state === 'expanded' ? 'Collapse' : 'Expand'}</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
     </Sidebar>
   );
 }
