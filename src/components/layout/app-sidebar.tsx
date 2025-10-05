@@ -57,9 +57,9 @@ export function AppSidebar() {
       <SidebarFooter>
         <SidebarMenu>
             <SidebarMenuItem>
-                <SidebarMenuButton onClick={() => toggleSidebar()} tooltip={{ children: state === 'expanded' ? 'Collapse' : 'Expand' }}>
+                <SidebarMenuButton onClick={() => toggleSidebar()} tooltip={{ children: state === 'expanded' ? 'Ringkas' : 'Perlebar' }}>
                     <ChevronsRightLeft />
-                    <span>{state === 'expanded' ? 'Collapse' : 'Expand'}</span>
+                    <span>{state === 'expanded' ? 'Ringkas' : 'Perlebar'}</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
         </SidebarMenu>
