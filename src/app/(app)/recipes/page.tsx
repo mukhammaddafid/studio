@@ -231,7 +231,7 @@ export default function RecipesPage() {
             <div className="text-center">
                 <BookHeart className="h-10 w-10 mx-auto text-primary" />
                 <div className="flex justify-center items-center gap-4 mt-4">
-                    <h2 className="text-3xl font-headline font-bold">Bacaan yang Direkomendasikan</h2>
+                    <h2 className="text-3xl font-headline font-bold">Zona Bacaan</h2>
                      <CollapsibleTrigger asChild>
                         <Button variant="ghost" size="sm" className="w-9 p-0">
                             <ChevronsUpDown className="h-4 w-4" />
@@ -239,7 +239,7 @@ export default function RecipesPage() {
                         </Button>
                     </CollapsibleTrigger>
                 </div>
-                <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">Perluas wawasan kuliner dan perjalanan Anda dengan koleksi buku pilihan kami.</p>
+                <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">Temukan inspirasi baru dari koleksi buku pilihan yang akan memperkaya petualangan kuliner dan perjalanan Anda.</p>
             </div>
             <CollapsibleContent>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
