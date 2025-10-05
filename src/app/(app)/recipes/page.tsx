@@ -23,8 +23,9 @@ import { Loader2, Clock, BarChart3, BookHeart, BookCopy, Globe, PencilRuler } fr
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { recommendedBooks, Book } from '@/lib/data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Separator } from '@/components/ui/separator';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
+
 
 const formSchema = z.object({
   dietaryPreferences: z.string().min(2, {
@@ -37,8 +38,6 @@ const formSchema = z.object({
 });
 
 function BookCard({ book }: { book: Book }) {
-    const image = PlaceHolderImages.find((img) => img.id === book.imageId);
-
     const getCategoryIcon = (category: Book['category']) => {
         switch (category) {
             case 'Resep':
@@ -53,32 +52,37 @@ function BookCard({ book }: { book: Book }) {
     };
 
     return (
-        <Card className="overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 animate-fade-in group">
-            <CardContent className="p-0">
-                <div className="relative aspect-[3/4] w-full">
-                {image && (
-                    <Image
-                        src={image.imageUrl}
-                        alt={image.description}
-                        data-ai-hint={image.imageHint}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 20vw"
-                    />
-                )}
-                 <div className="absolute top-2 right-2">
-                    <Badge variant="secondary" className="bg-background/80 backdrop-blur-sm flex items-center gap-1">
-                        {getCategoryIcon(book.category)}
-                        <span>{book.category}</span>
-                    </Badge>
+        <Dialog>
+            <DialogTrigger asChild>
+                <Card className="overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 animate-fade-in group cursor-pointer">
+                    <CardContent className="p-0">
+                        <div className="relative aspect-[3/4] w-full flex items-center justify-center bg-secondary p-4">
+                             <div className="absolute top-2 right-2">
+                                <Badge variant="secondary" className="bg-background/80 backdrop-blur-sm flex items-center gap-1">
+                                    {getCategoryIcon(book.category)}
+                                    <span>{book.category}</span>
+                                </Badge>
+                            </div>
+                            <h3 className="font-headline text-lg text-center font-semibold text-secondary-foreground">{book.title}</h3>
+                        </div>
+                        <div className="p-3 space-y-1">
+                            <p className="text-sm text-muted-foreground truncate">{book.author}</p>
+                        </div>
+                    </CardContent>
+                </Card>
+            </DialogTrigger>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle className="font-headline">{book.title}</DialogTitle>
+                    <DialogDescription>
+                        oleh {book.author} ({book.authorCountry})
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="prose prose-sm dark:prose-invert">
+                   <p>{book.summary}</p>
                 </div>
-                </div>
-                <div className="p-3 space-y-1">
-                    <h3 className="font-semibold text-sm leading-tight truncate group-hover:text-primary">{book.title}</h3>
-                    <p className="text-xs text-muted-foreground truncate">{book.author}</p>
-                </div>
-            </CardContent>
-        </Card>
+            </DialogContent>
+        </Dialog>
     )
 }
 
