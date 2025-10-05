@@ -19,12 +19,13 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { generateHalalRecipe, GenerateHalalRecipeOutput } from '@/ai/flows/halal-recipe-suggestions';
-import { Loader2, Clock, BarChart3, BookHeart, BookCopy, Globe, PencilRuler } from 'lucide-react';
+import { Loader2, Clock, BarChart3, BookHeart, BookCopy, Globe, PencilRuler, ChevronsUpDown } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { recommendedBooks, Book } from '@/lib/data';
 import { Separator } from '@/components/ui/separator';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 
 
 const formSchema = z.object({
@@ -90,6 +91,7 @@ export default function RecipesPage() {
   const [recipe, setRecipe] = useState<GenerateHalalRecipeOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isBooksExpanded, setIsBooksExpanded] = useState(true);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -221,18 +223,32 @@ export default function RecipesPage() {
 
         <Separator className="my-12" />
 
-        <div className="space-y-6">
+        <Collapsible
+            open={isBooksExpanded}
+            onOpenChange={setIsBooksExpanded}
+            className="space-y-6"
+            >
             <div className="text-center">
                 <BookHeart className="h-10 w-10 mx-auto text-primary" />
-                <h2 className="text-3xl font-headline font-bold mt-4">Bacaan yang Direkomendasikan</h2>
+                <div className="flex justify-center items-center gap-4 mt-4">
+                    <h2 className="text-3xl font-headline font-bold">Bacaan yang Direkomendasikan</h2>
+                     <CollapsibleTrigger asChild>
+                        <Button variant="ghost" size="sm" className="w-9 p-0">
+                            <ChevronsUpDown className="h-4 w-4" />
+                            <span className="sr-only">Toggle</span>
+                        </Button>
+                    </CollapsibleTrigger>
+                </div>
                 <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">Perluas wawasan kuliner dan perjalanan Anda dengan koleksi buku pilihan kami.</p>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                {recommendedBooks.map((book) => (
-                    <BookCard key={book.id} book={book} />
-                ))}
-            </div>
-        </div>
+            <CollapsibleContent>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    {recommendedBooks.map((book) => (
+                        <BookCard key={book.id} book={book} />
+                    ))}
+                </div>
+            </CollapsibleContent>
+        </Collapsible>
     </div>
   );
 }
