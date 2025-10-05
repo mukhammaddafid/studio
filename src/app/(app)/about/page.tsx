@@ -1,7 +1,8 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { ChefHat, Heart, Smile } from 'lucide-react';
+import { ChefHat, Heart, Smile, Cpu } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
 
 export default function AboutPage() {
   return (
@@ -33,6 +34,30 @@ export default function AboutPage() {
           <p>
             Dengan kekuatan teknologi AI, kami menghadirkan asisten cerdas untuk menjawab pertanyaan Anda, generator resep untuk menginspirasi masakan Anda di rumah, dan pemeriksa bahan untuk ketenangan pikiran. Selamat menikmati perjalanan kuliner Anda bersama KawanMakan!
           </p>
+
+          <Separator className="my-6" />
+
+          <div className="space-y-4 text-center">
+             <Cpu className="h-8 w-8 mx-auto text-primary"/>
+            <h3 className="text-xl font-headline font-semibold">Teknologi di Balik KawanMakan</h3>
+            <p className="text-muted-foreground">
+              Dibangun dengan tumpukan teknologi modern untuk pengalaman yang cepat dan cerdas.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4 pt-2">
+                <div className="border rounded-lg p-3 bg-background flex-1 min-w-[150px] text-center">
+                    <h4 className="font-semibold">Framework</h4>
+                    <p className="text-sm text-muted-foreground">Next.js & React</p>
+                </div>
+                <div className="border rounded-lg p-3 bg-background flex-1 min-w-[150px] text-center">
+                    <h4 className="font-semibold">Styling & UI</h4>
+                    <p className="text-sm text-muted-foreground">Tailwind CSS & ShadCN</p>
+                </div>
+                <div className="border rounded-lg p-3 bg-background flex-1 min-w-[150px] text-center">
+                    <h4 className="font-semibold">Generative AI</h4>
+                    <p className="text-sm text-muted-foreground">Google Gemini & Genkit</p>
+                </div>
+            </div>
+          </div>
         </CardContent>
       </Card>
     </div>
