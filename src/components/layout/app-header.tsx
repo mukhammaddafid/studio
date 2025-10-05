@@ -12,7 +12,7 @@ const pageTitles: { [key: string]: string } = {
   '/recipes': 'Recipe Suggestions',
   '/checker': 'Ingredient Checker',
   '/profile': 'Your Profile',
-  '/about': 'About KawanMakan',
+  '/about': 'About',
 };
 
 export function AppHeader() {

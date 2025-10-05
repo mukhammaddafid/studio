@@ -3,6 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { ChefHat, Heart, Smile, Cpu } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { AppHeader } from '@/components/layout/app-header';
 
 export default function AboutPage() {
   return (
@@ -10,7 +11,7 @@ export default function AboutPage() {
       <Card>
         <CardHeader className="text-center">
           <ChefHat className="h-12 w-12 mx-auto text-primary" />
-          <CardTitle className="font-headline text-3xl mt-4">Tentang KawanMakan</CardTitle>
+          <CardTitle className="font-headline text-3xl mt-4">Tentang</CardTitle>
           <CardDescription className="text-lg mt-2">
             Sahabat Terpercaya Anda untuk Petualangan Kuliner Halal
           </CardDescription>
@@ -39,7 +40,7 @@ export default function AboutPage() {
 
           <div className="space-y-4 text-center">
              <Cpu className="h-8 w-8 mx-auto text-primary"/>
-            <h3 className="text-xl font-headline font-semibold">Teknologi di Balik KawanMakan</h3>
+            <h3 className="text-xl font-headline font-semibold">Teknologi yang Digunakan</h3>
             <p className="text-muted-foreground">
               Dibangun dengan tumpukan teknologi modern untuk pengalaman yang cepat dan cerdas.
             </p>
