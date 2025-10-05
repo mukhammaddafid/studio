@@ -10,7 +10,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
-import { Utensils, BookOpen, ScanLine, UserCircle, ChefHat, LayoutDashboard } from 'lucide-react';
+import { Utensils, BookOpen, ScanLine, UserCircle, ChefHat, LayoutDashboard, Info } from 'lucide-react';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -18,6 +18,7 @@ const navItems = [
   { href: '/recipes', label: 'Recipes', icon: BookOpen },
   { href: '/checker', label: 'Checker', icon: ScanLine },
   { href: '/profile', label: 'Profile', icon: UserCircle },
+  { href: '/about', label: 'About', icon: Info },
 ];
 
 export function AppSidebar() {
