@@ -9,8 +9,8 @@ export function StarRating({ rating, className }: { rating: number; className?: 
         <Star
           key={i}
           className={cn(
-            'h-4 w-4 text-accent',
-            i < roundedRating ? 'fill-accent' : 'fill-muted'
+            'h-4 w-4 text-primary',
+            i < roundedRating ? 'fill-primary' : 'fill-muted'
           )}
         />
       ))}

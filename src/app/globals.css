@@ -16,8 +16,8 @@
     --secondary-foreground: 20 14.3% 4.1%;
     --muted: 60 4.8% 95.9%;
     --muted-foreground: 25 5.3% 44.7%;
-    --accent: 51 100% 50%; /* #FFD700 */
-    --accent-foreground: 20 14.3% 4.1%;
+    --accent: 145 58% 55%; /* #50C878 */
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 100% 50%; /* #FF0000 */
     --destructive-foreground: 0 0% 100%;
     --border: 60 5.9% 90%;
@@ -38,8 +38,8 @@
     --secondary-foreground: 60 9.1% 97.8%;
     --muted: 12 6.5% 15.1%;
     --muted-foreground: 24 5.4% 63.9%;
-    --accent: 51 100% 50%;
-    --accent-foreground: 20 14.3% 4.1%;
+    --accent: 145 58% 55%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 100% 50%;
     --destructive-foreground: 0 0% 100%;
     --border: 12 6.5% 15.1%;
