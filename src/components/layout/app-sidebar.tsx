@@ -30,19 +30,6 @@ const secondaryNavItems = [
     { href: '/about', label: 'About', icon: Info },
 ]
 
-function SidebarToggle(){
-    const { state, toggleSidebar } = useSidebar();
-    
-    return (
-        <div className={cn("p-3 -mx-3 group-data-[collapsible=icon]:-mx-0.5", state === 'collapsed' && 'flex justify-center')}>
-            <Button variant="ghost" className={cn("h-10 w-full justify-start", state === 'collapsed' && 'w-10 justify-center p-0')} onClick={toggleSidebar}>
-               {state === 'expanded' ? <ChevronsLeft /> : <ChevronsRight />}
-               <span className={cn("ml-3", state === 'collapsed' && 'hidden')}>Collapse</span>
-            </Button>
-        </div>
-    )
-}
-
 export function AppSidebar() {
   const pathname = usePathname();
 
@@ -74,7 +61,6 @@ export function AppSidebar() {
         </SidebarMenu>
 
         <div className="mt-auto flex flex-col">
-            <SidebarToggle />
             <Separator className="my-1" />
              <SidebarMenu className="py-2">
                 {secondaryNavItems.map((item) => (
