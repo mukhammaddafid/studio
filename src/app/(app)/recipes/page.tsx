@@ -19,7 +19,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { generateHalalRecipe, GenerateHalalRecipeOutput } from '@/ai/flows/halal-recipe-suggestions';
-import { Loader2, Clock, BarChart3, BookHeart } from 'lucide-react';
+import { Loader2, Clock, BarChart3, BookHeart, BookCopy, Globe, PencilRuler } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { recommendedBooks, Book } from '@/lib/data';
@@ -38,8 +38,22 @@ const formSchema = z.object({
 
 function BookCard({ book }: { book: Book }) {
     const image = PlaceHolderImages.find((img) => img.id === book.imageId);
+
+    const getCategoryIcon = (category: Book['category']) => {
+        switch (category) {
+            case 'Resep':
+                return <BookCopy className="h-4 w-4" />;
+            case 'Travel':
+                return <Globe className="h-4 w-4" />;
+            case 'Novel':
+                return <PencilRuler className="h-4 w-4" />;
+            default:
+                return null;
+        }
+    };
+
     return (
-        <Card className="overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 animate-fade-in">
+        <Card className="overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 animate-fade-in group">
             <CardContent className="p-0">
                 <div className="relative aspect-[3/4] w-full">
                 {image && (
@@ -53,11 +67,14 @@ function BookCard({ book }: { book: Book }) {
                     />
                 )}
                  <div className="absolute top-2 right-2">
-                    <Badge variant="secondary" className="bg-background/80 backdrop-blur-sm">{book.category}</Badge>
+                    <Badge variant="secondary" className="bg-background/80 backdrop-blur-sm flex items-center gap-1">
+                        {getCategoryIcon(book.category)}
+                        <span>{book.category}</span>
+                    </Badge>
                 </div>
                 </div>
                 <div className="p-3 space-y-1">
-                    <h3 className="font-semibold text-sm leading-tight truncate">{book.title}</h3>
+                    <h3 className="font-semibold text-sm leading-tight truncate group-hover:text-primary">{book.title}</h3>
                     <p className="text-xs text-muted-foreground truncate">{book.author}</p>
                 </div>
             </CardContent>
