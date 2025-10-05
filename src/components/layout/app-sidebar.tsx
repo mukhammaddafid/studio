@@ -48,11 +48,12 @@ export function AppSidebar() {
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton
                 asChild
+                size="lg"
                 isActive={pathname.startsWith(item.href)}
                 tooltip={{ children: item.label }}
               >
                 <Link href={item.href}>
-                  <item.icon />
+                  <item.icon className="h-6 w-6" />
                   <span>{item.label}</span>
                 </Link>
               </SidebarMenuButton>
@@ -67,11 +68,12 @@ export function AppSidebar() {
                     <SidebarMenuItem key={item.href}>
                     <SidebarMenuButton
                         asChild
+                        size="lg"
                         isActive={pathname.startsWith(item.href)}
                         tooltip={{ children: item.label }}
                     >
                         <Link href={item.href}>
-                        <item.icon />
+                        <item.icon className="h-6 w-6" />
                         <span>{item.label}</span>
                         </Link>
                     </SidebarMenuButton>
