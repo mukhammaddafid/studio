@@ -51,7 +51,10 @@ export default function ProfilePage() {
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="country">Country</Label>
-                    <Input id="country" placeholder="e.g., Malaysia" />
+                    <div className="flex items-center gap-2">
+                      <Input id="country" placeholder="e.g., Malaysia" className="flex-1" />
+                      <Button variant="outline" type="button">Subscribe</Button>
+                    </div>
                 </div>
             </div>
 
