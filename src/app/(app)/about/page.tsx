@@ -1,7 +1,7 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { ChefHat, Heart, Smile, Cpu } from 'lucide-react';
+import { ChefHat, Heart, Smile, Cpu, Code, Brush, Wand2 } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { AppHeader } from '@/components/layout/app-header';
 
@@ -46,15 +46,24 @@ export default function AboutPage() {
             </p>
             <div className="flex flex-wrap justify-center gap-4 pt-2">
                 <div className="border rounded-lg p-3 bg-background flex-1 min-w-[150px] text-center">
-                    <h4 className="font-semibold">Framework</h4>
+                    <div className="flex items-center justify-center gap-2">
+                        <h4 className="font-semibold">Framework</h4>
+                        <Code className="h-4 w-4 text-muted-foreground" />
+                    </div>
                     <p className="text-sm text-muted-foreground">Next.js & React</p>
                 </div>
                 <div className="border rounded-lg p-3 bg-background flex-1 min-w-[150px] text-center">
-                    <h4 className="font-semibold">Styling & UI</h4>
+                    <div className="flex items-center justify-center gap-2">
+                        <h4 className="font-semibold">Styling & UI</h4>
+                        <Brush className="h-4 w-4 text-muted-foreground" />
+                    </div>
                     <p className="text-sm text-muted-foreground">Tailwind CSS & ShadCN</p>
                 </div>
                 <div className="border rounded-lg p-3 bg-background flex-1 min-w-[150px] text-center">
-                    <h4 className="font-semibold">Generative AI</h4>
+                    <div className="flex items-center justify-center gap-2">
+                        <h4 className="font-semibold">Generative AI</h4>
+                        <Wand2 className="h-4 w-4 text-muted-foreground" />
+                    </div>
                     <p className="text-sm text-muted-foreground">Google Gemini & Genkit</p>
                 </div>
             </div>
