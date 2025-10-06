@@ -54,8 +54,6 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const setViewMode = (mode: ViewMode) => {
     localStorage.setItem('kawanmakan-viewmode', mode);
     setViewModeState(mode);
-    // Force a page reload to apply the new view mode class
-    window.location.reload();
   };
 
   useEffect(() => {
@@ -93,3 +91,4 @@ export const useView = () => {
   }
   return context;
 };
+

@@ -59,7 +59,7 @@
     @apply bg-background text-foreground;
   }
 
-  .force-mobile {
+  .force-mobile body {
     width: 375px !important;
     height: 667px !important;
     overflow: auto !important;
@@ -68,8 +68,9 @@
     border-radius: 40px;
   }
 
-  .force-desktop {
+  .force-desktop body {
     width: 100% !important;
     height: 100% !important;
   }
 }
+
