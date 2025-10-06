@@ -13,14 +13,14 @@ import {
   useSidebar,
   SidebarFooter,
 } from '@/components/ui/sidebar';
-import { Utensils, BookOpen, ScanLine, UserCircle, ChefHat, LayoutGrid, Info, ChevronsLeft, ChevronsRight } from 'lucide-react';
+import { Utensils, BookOpen, ScanLine, UserCircle, ChefHat, Home, Info, ChevronsLeft, ChevronsRight } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/context/language-context';
 
 const mainNavItems = [
-  { href: '/dashboard', label: { id: 'Beranda', en: 'Home' }, icon: LayoutGrid },
+  { href: '/dashboard', label: { id: 'Beranda', en: 'Home' }, icon: Home },
   { href: '/restaurants', label: { id: 'Restoran', en: 'Restaurants' }, icon: Utensils },
   { href: '/recipes', label: { id: 'Resep', en: 'Recipes' }, icon: BookOpen },
   { href: '/checker', label: { id: 'Pemeriksa', en: 'Checker' }, icon: ScanLine },
