@@ -9,7 +9,7 @@ import { useLanguage } from '@/context/language-context';
 import { LanguageSwitcher } from './language-switcher';
 
 const pageTitles: { [key: string]: { id: string, en: string } } = {
-  '/dashboard': { id: 'Dasbor', en: 'Dashboard' },
+  '/dashboard': { id: 'Beranda', en: 'Home' },
   '/restaurants': { id: 'Cari Restoran', en: 'Find Restaurants' },
   '/recipes': { id: 'Saran Resep', en: 'Recipe Suggestions' },
   '/checker': { id: 'Pemeriksa Bahan', en: 'Ingredient Checker' },
