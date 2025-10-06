@@ -1,7 +1,8 @@
+
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { ChefHat, Heart, Smile, Cpu, Code, Brush, Wand2 } from 'lucide-react';
+import { ChefHat, Heart, Smile, Cpu, Code, Brush, Wand2, ShieldCheck } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { useLanguage } from '@/context/language-context';
 
@@ -25,7 +26,10 @@ export default function AboutPage() {
     techDescription: language === 'id' ? 'Dibangun dengan tumpukan teknologi modern untuk pengalaman yang cepat dan cerdas.' : 'Built with a modern tech stack for a fast and intelligent experience.',
     framework: 'Framework',
     styling: language === 'id' ? 'Gaya & UI' : 'Styling & UI',
-    genAI: 'Generative AI'
+    genAI: 'Generative AI',
+    privacyTitle: language === 'id' ? 'Kebijakan Privasi' : 'Privacy Policy',
+    privacyContent1: language === 'id' ? 'Privasi Anda penting bagi kami. Kami berkomitmen untuk melindungi informasi pribadi Anda. Kebijakan ini menjelaskan jenis informasi yang kami kumpulkan, bagaimana kami menggunakannya, dan langkah-langkah yang kami ambil untuk melindunginya.' : 'Your privacy is important to us. We are committed to protecting your personal information. This policy explains what information we collect, how we use it, and the steps we take to protect it.',
+    privacyContent2: language === 'id' ? 'Informasi yang kami kumpulkan meliputi preferensi bahasa dan preferensi diet yang Anda berikan secara sukarela. Kami tidak membagikan informasi pribadi Anda dengan pihak ketiga tanpa persetujuan Anda.' : 'The information we collect includes your language preferences and any dietary preferences you voluntarily provide. We do not share your personal information with third parties without your consent.',
   };
 
   return (
@@ -55,6 +59,19 @@ export default function AboutPage() {
           <p>
             {t.outro}
           </p>
+          
+          <Separator className="my-6" />
+
+          <div className="space-y-4">
+             <ShieldCheck className="h-8 w-8 mx-auto text-primary"/>
+            <h3 className="text-xl font-headline font-semibold text-center">{t.privacyTitle}</h3>
+            <p className="text-sm text-muted-foreground">
+              {t.privacyContent1}
+            </p>
+            <p className="text-sm text-muted-foreground">
+              {t.privacyContent2}
+            </p>
+          </div>
 
           <Separator className="my-6" />
 
