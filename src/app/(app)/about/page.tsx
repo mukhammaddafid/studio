@@ -28,7 +28,7 @@ export default function AboutPage() {
     styling: language === 'id' ? 'Gaya & UI' : 'Styling & UI',
     genAI: 'Generative AI',
     privacyTitle: language === 'id' ? 'Kebijakan Privasi' : 'Privacy Policy',
-    privacyContent1: language === 'id' ? 'Privasi Anda penting bagi kami. Kami berkomitmen untuk melindungi informasi pribadi Anda. Kebijakan ini menjelaskan jenis informasi yang kami kumpulkan, bagaimana kami menggunakannya, dan langkah-langkah yang kami ambil untuk melindunginya.' : 'Your privacy is important to us. We are committed to protecting your personal information. This policy explains what information we collect, how we use it, and the steps we take to protect it.',
+    privacyContent1: language === 'id' ? 'Privasi Anda adalah prioritas kami. Kebijakan ini menjelaskan informasi yang kami kumpulkan, cara kami menggunakannya, dan bagaimana kami melindunginya.' : 'Your privacy is our priority. This policy outlines what information we collect, how we use it, and how we protect it.',
     privacyContent2: language === 'id' ? 'Informasi yang kami kumpulkan meliputi preferensi bahasa dan preferensi diet yang Anda berikan secara sukarela. Kami tidak membagikan informasi pribadi Anda dengan pihak ketiga tanpa persetujuan Anda.' : 'The information we collect includes your language preferences and any dietary preferences you voluntarily provide. We do not share your personal information with third parties without your consent.',
   };
 
