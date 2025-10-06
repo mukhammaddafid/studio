@@ -45,12 +45,12 @@ export default function DashboardPage() {
         {stats.map((stat) => (
           <Card key={stat.title} className="flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-base font-medium">{stat.title}</CardTitle>
+              <CardTitle className="text-lg font-medium">{stat.title}</CardTitle>
               {stat.icon}
             </CardHeader>
             <CardContent>
               <div className="text-4xl font-bold font-headline">{stat.count}</div>
-              <p className="text-sm text-muted-foreground mt-1">{stat.description}</p>
+              <p className="text-base text-muted-foreground mt-1">{stat.description}</p>
             </CardContent>
           </Card>
         ))}
