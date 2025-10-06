@@ -17,8 +17,8 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Send, Loader2, ChefHat, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import ReactMarkdown from 'react-markdown';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Label } from '@/components/ui/label';
+import { useLanguage } from '@/context/language-context';
+
 
 type Message = {
   id: number;
@@ -26,16 +26,21 @@ type Message = {
   content: string;
 };
 
-type Language = 'id' | 'en';
-
 export function ChatAssistant({ open, onOpenChange }: { open: boolean, onOpenChange: (open: boolean) => void }) {
-  const [messages, setMessages] = useState<Message[]>([
-    { id: 1, role: 'assistant', content: "Salam! Saya KawanMakan AI. Ada yang bisa saya bantu? Tanyakan tentang restoran, resep, atau bahan makanan." }
-  ]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [language, setLanguage] = useState<Language>('id');
+  const { language } = useLanguage();
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const welcomeMessage = language === 'id' 
+      ? "Salam! Saya KawanMakan AI. Ada yang bisa saya bantu? Tanyakan tentang restoran, resep, atau bahan makanan."
+      : "Greetings! I'm KawanMakan AI. How can I help you? Ask about restaurants, recipes, or ingredients.";
+    
+    setMessages([{ id: 1, role: 'assistant', content: welcomeMessage }]);
+  }, [language]);
+
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -59,7 +64,8 @@ export function ChatAssistant({ open, onOpenChange }: { open: boolean, onOpenCha
       const assistantMessage: Message = { id: Date.now() + 1, role: 'assistant', content: response.response };
       setMessages(prev => [...prev, assistantMessage]);
     } catch (error) {
-      const errorMessage: Message = { id: Date.now() + 1, role: 'assistant', content: 'Maaf, terjadi kesalahan. Silakan coba lagi.' };
+      const errorMessageContent = language === 'id' ? 'Maaf, terjadi kesalahan. Silakan coba lagi.' : 'Sorry, an error occurred. Please try again.';
+      const errorMessage: Message = { id: Date.now() + 1, role: 'assistant', content: errorMessageContent };
       setMessages(prev => [...prev, errorMessage]);
       console.error(error);
     } finally {
@@ -67,32 +73,18 @@ export function ChatAssistant({ open, onOpenChange }: { open: boolean, onOpenCha
     }
   };
 
+  const title = language === 'id' ? 'Asisten Cerdas' : 'Intelligent Assistant';
+  const description = language === 'id' ? 'Panduan AI Anda untuk semua hal tentang makanan halal.' : 'Your AI guide for all things halal food.';
+  const placeholder = language === 'id' ? 'Tanya tentang makanan halal...' : 'Ask about halal food...';
+
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className="flex flex-col w-full sm:max-w-md">
         <SheetHeader>
-          <SheetTitle className="font-headline">Asisten Cerdas</SheetTitle>
-          <SheetDescription>Panduan AI Anda untuk semua hal tentang makanan halal.</SheetDescription>
+          <SheetTitle className="font-headline">{title}</SheetTitle>
+          <SheetDescription>{description}</SheetDescription>
         </SheetHeader>
-        <div className="flex items-center space-x-4 px-1 py-2">
-            <Label className="text-sm font-medium">Bahasa:</Label>
-            <RadioGroup
-                value={language}
-                onValueChange={(value: string) => setLanguage(value as Language)}
-                className="flex items-center"
-                disabled={isLoading}
-            >
-                <div className="flex items-center space-x-2">
-                <RadioGroupItem value="id" id="id" />
-                <Label htmlFor="id" className="text-sm font-normal">Indonesia</Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                <RadioGroupItem value="en" id="en" />
-                <Label htmlFor="en" className="text-sm font-normal">English</Label>
-                </div>
-            </RadioGroup>
-        </div>
-        <ScrollArea className="flex-1 my-2 -mr-4" ref={scrollAreaRef}>
+        <ScrollArea className="flex-1 my-4 -mr-4" ref={scrollAreaRef}>
           <div className="space-y-6 pr-4">
             {messages.map((message) => (
               <div key={message.id} className={cn('flex items-start gap-3', message.role === 'user' && 'justify-end')}>
@@ -134,7 +126,7 @@ export function ChatAssistant({ open, onOpenChange }: { open: boolean, onOpenCha
             <Input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Tanya tentang makanan halal..."
+              placeholder={placeholder}
               disabled={isLoading}
             />
             <Button type="submit" size="icon" disabled={isLoading}>

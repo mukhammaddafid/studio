@@ -5,9 +5,13 @@ import type { Restaurant } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { MapPin } from 'lucide-react';
 import { StarRating } from '@/components/common/star-rating';
+import { useLanguage } from '@/context/language-context';
 
 export function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
   const image = PlaceHolderImages.find((img) => img.id === restaurant.imageId);
+  const { language } = useLanguage();
+  const reviewsText = language === 'id' ? 'ulasan' : 'reviews';
+  
   return (
     <Card className="overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 animate-fade-in">
       <CardContent className="p-0">
@@ -35,7 +39,7 @@ export function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
           <div className="flex items-center gap-2 text-sm text-muted-foreground pt-1">
             <StarRating rating={restaurant.rating} />
             <span className="font-semibold text-foreground">{restaurant.rating.toFixed(1)}</span>
-            <span className="text-xs">({restaurant.reviews.length} reviews)</span>
+            <span className="text-xs">({restaurant.reviews.length} {reviewsText})</span>
           </div>
         </div>
       </CardContent>

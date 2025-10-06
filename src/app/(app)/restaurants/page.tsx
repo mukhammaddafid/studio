@@ -4,9 +4,11 @@ import { Input } from '@/components/ui/input';
 import { restaurants } from '@/lib/data';
 import { RestaurantCard } from '@/components/restaurants/restaurant-card';
 import { Search } from 'lucide-react';
+import { useLanguage } from '@/context/language-context';
 
 export default function RestaurantsPage() {
   const [searchTerm, setSearchTerm] = useState('');
+  const { language } = useLanguage();
 
   const filteredRestaurants = restaurants.filter(
     (r) =>
@@ -14,6 +16,10 @@ export default function RestaurantsPage() {
       r.cuisine.toLowerCase().includes(searchTerm.toLowerCase()) ||
       r.location.toLowerCase().includes(searchTerm.toLowerCase())
   );
+  
+  const placeholder = language === 'id' ? 'Cari restoran, masakan, lokasi...' : 'Search restaurants, cuisines, locations...';
+  const notFoundTitle = language === 'id' ? 'Restoran Tidak Ditemukan' : 'No Restaurants Found';
+  const notFoundDescription = language === 'id' ? 'Coba sesuaikan istilah pencarian Anda.' : 'Try adjusting your search terms.';
 
   return (
     <div className="space-y-8">
@@ -21,7 +27,7 @@ export default function RestaurantsPage() {
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
         <Input
           type="search"
-          placeholder="Search restaurants, cuisines, locations..."
+          placeholder={placeholder}
           className="w-full pl-10"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
@@ -35,8 +41,8 @@ export default function RestaurantsPage() {
         </div>
       ) : (
         <div className="text-center py-16">
-            <h2 className="font-headline text-2xl font-semibold">No Restaurants Found</h2>
-            <p className="text-muted-foreground mt-2">Try adjusting your search terms.</p>
+            <h2 className="font-headline text-2xl font-semibold">{notFoundTitle}</h2>
+            <p className="text-muted-foreground mt-2">{notFoundDescription}</p>
         </div>
       )}
     </div>

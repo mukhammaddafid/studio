@@ -17,21 +17,23 @@ import { Utensils, BookOpen, ScanLine, UserCircle, ChefHat, LayoutDashboard, Inf
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/context/language-context';
 
 const mainNavItems = [
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/restaurants', label: 'Restaurants', icon: Utensils },
-  { href: '/recipes', label: 'Recipes', icon: BookOpen },
-  { href: '/checker', label: 'Checker', icon: ScanLine },
+  { href: '/dashboard', label: { id: 'Dasbor', en: 'Dashboard' }, icon: LayoutDashboard },
+  { href: '/restaurants', label: { id: 'Restoran', en: 'Restaurants' }, icon: Utensils },
+  { href: '/recipes', label: { id: 'Resep', en: 'Recipes' }, icon: BookOpen },
+  { href: '/checker', label: { id: 'Pemeriksa', en: 'Checker' }, icon: ScanLine },
 ];
 
 const secondaryNavItems = [
-    { href: '/profile', label: 'Profile', icon: UserCircle },
-    { href: '/about', label: 'About', icon: Info },
+    { href: '/profile', label: { id: 'Profil', en: 'Profile' }, icon: UserCircle },
+    { href: '/about', label: { id: 'Tentang', en: 'About' }, icon: Info },
 ]
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const { language } = useLanguage();
 
   return (
     <Sidebar variant="inset">
@@ -50,11 +52,11 @@ export function AppSidebar() {
                 asChild
                 size="lg"
                 isActive={pathname.startsWith(item.href)}
-                tooltip={{ children: item.label }}
+                tooltip={{ children: item.label[language] }}
               >
                 <Link href={item.href}>
                   <item.icon className="h-6 w-6" />
-                  <span>{item.label}</span>
+                  <span>{item.label[language]}</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -70,11 +72,11 @@ export function AppSidebar() {
                         asChild
                         size="lg"
                         isActive={pathname.startsWith(item.href)}
-                        tooltip={{ children: item.label }}
+                        tooltip={{ children: item.label[language] }}
                     >
                         <Link href={item.href}>
                         <item.icon className="h-6 w-6" />
-                        <span>{item.label}</span>
+                        <span>{item.label[language]}</span>
                         </Link>
                     </SidebarMenuButton>
                     </SidebarMenuItem>

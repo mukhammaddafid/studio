@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { halalIngredientCheckerTool, HalalIngredientCheckerToolOutput } from '@/ai/flows/halal-ingredient-checker-tool';
 import { Loader2, CheckCircle, AlertTriangle } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { useLanguage } from '@/context/language-context';
 
 const formSchema = z.object({
   ingredientName: z.string().min(2, {
@@ -22,6 +23,7 @@ export default function CheckerPage() {
   const [result, setResult] = useState<HalalIngredientCheckerToolOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { language } = useLanguage();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -38,19 +40,29 @@ export default function CheckerPage() {
       const checkResult = await halalIngredientCheckerTool(values);
       setResult(checkResult);
     } catch (e) {
-      setError('Failed to check ingredient. Please try again.');
+      setError(language === 'id' ? 'Gagal memeriksa bahan. Silakan coba lagi.' : 'Failed to check ingredient. Please try again.');
       console.error(e);
     } finally {
       setIsLoading(false);
     }
   }
 
+  const t = {
+    title: language === 'id' ? 'Pemeriksa Bahan Halal' : 'Halal Ingredient Checker',
+    description: language === 'id' ? 'Masukkan nama bahan untuk memeriksa apakah bahan tersebut halal.' : 'Enter an ingredient name to check if it\'s halal.',
+    placeholder: language === 'id' ? 'cth: Gelatin, Carmine, Whey' : 'e.g., Gelatin, Carmine, Whey',
+    buttonText: language === 'id' ? 'Periksa' : 'Check',
+    loadingText: language === 'id' ? 'Memverifikasi bahan...' : 'Verifying ingredient...',
+    halalTitle: 'Halal',
+    notHalalTitle: language === 'id' ? 'Berpotensi Haram atau Syubhat (Ragu-ragu)' : 'Potentially Haram or Mashbooh (Doubtful)',
+  };
+
   return (
     <div className="max-w-2xl mx-auto space-y-8">
       <Card>
         <CardHeader>
-          <CardTitle className="font-headline">Halal Ingredient Checker</CardTitle>
-          <CardDescription>Enter an ingredient name to check if it's halal.</CardDescription>
+          <CardTitle className="font-headline">{t.title}</CardTitle>
+          <CardDescription>{t.description}</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -61,14 +73,14 @@ export default function CheckerPage() {
                 render={({ field }) => (
                   <FormItem className="flex-1">
                     <FormControl>
-                      <Input placeholder="e.g., Gelatin, Carmine, Whey" {...field} />
+                      <Input placeholder={t.placeholder} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
               <Button type="submit" disabled={isLoading} className="h-10">
-                {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Check'}
+                {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : t.buttonText}
               </Button>
             </form>
           </Form>
@@ -78,7 +90,7 @@ export default function CheckerPage() {
       {isLoading && (
         <div className="flex items-center justify-center p-6">
           <Loader2 className="h-6 w-6 animate-spin text-primary" />
-          <p className="ml-3">Verifying ingredient...</p>
+          <p className="ml-3">{t.loadingText}</p>
         </div>
       )}
 
@@ -89,13 +101,13 @@ export default function CheckerPage() {
           {result.isHalal ? (
              <Alert className="border-primary/50 bg-primary/10">
               <CheckCircle className="h-5 w-5 text-primary" />
-              <AlertTitle className="font-headline text-primary">Halal</AlertTitle>
+              <AlertTitle className="font-headline text-primary">{t.halalTitle}</AlertTitle>
               <AlertDescription className="text-foreground">{result.explanation}</AlertDescription>
             </Alert>
           ) : (
             <Alert variant="destructive">
               <AlertTriangle className="h-5 w-5" />
-              <AlertTitle className="font-headline">Potentially Haram or Mashbooh (Doubtful)</AlertTitle>
+              <AlertTitle className="font-headline">{t.notHalalTitle}</AlertTitle>
               <AlertDescription>{result.explanation}</AlertDescription>
             </Alert>
           )}
