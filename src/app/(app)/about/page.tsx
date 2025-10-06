@@ -28,7 +28,7 @@ export default function AboutPage() {
     styling: language === 'id' ? 'Gaya & UI' : 'Styling & UI',
     genAI: 'Generative AI',
     privacyTitle: language === 'id' ? 'Kebijakan Privasi' : 'Privacy Policy',
-    privacyContent1: language === 'id' ? 'Privasi Anda adalah prioritas kami. Kebijakan ini menjelaskan informasi yang kami kumpulkan, cara kami menggunakannya, dan bagaimana kami melindunginya.' : 'Your privacy is our priority. This policy outlines what information we collect, how we use it, and how we protect it.',
+    privacyContent1: language === 'id' ? 'Privasi Anda penting bagi kami. Kebijakan ini menjelaskan informasi yang kami kumpulkan, cara kami menggunakannya, dan bagaimana kami melindunginya.' : 'Your privacy is important to us. This policy explains what information we collect, how we use it, and how we protect it.',
     privacyContent2: language === 'id' ? 'Informasi yang kami kumpulkan meliputi preferensi bahasa dan preferensi diet yang Anda berikan secara sukarela. Kami tidak membagikan informasi pribadi Anda dengan pihak ketiga tanpa persetujuan Anda.' : 'The information we collect includes your language preferences and any dietary preferences you voluntarily provide. We do not share your personal information with third parties without your consent.',
   };
 
@@ -62,7 +62,7 @@ export default function AboutPage() {
           
           <Separator className="my-6" />
 
-          <div className="space-y-4">
+          <div id="privacy-policy" className="space-y-4 scroll-mt-20">
              <ShieldCheck className="h-8 w-8 mx-auto text-primary"/>
             <h3 className="text-xl font-headline font-semibold text-center">{t.privacyTitle}</h3>
             <p className="text-sm text-muted-foreground">

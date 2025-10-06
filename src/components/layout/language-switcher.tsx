@@ -41,7 +41,7 @@ export function LanguageSwitcher() {
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
-            <Link href="/about">{t.privacyPolicy}</Link>
+            <Link href="/about#privacy-policy">{t.privacyPolicy}</Link>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
