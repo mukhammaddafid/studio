@@ -62,7 +62,7 @@ const prompt = ai.definePrompt({
 
       Tugas Anda adalah membantu pengguna dengan:
       1.  **Mencari Restoran Halal**: Gunakan tool \`findRestaurants\` jika pengguna bertanya tentang restoran, masakan, atau lokasi. Sajikan hasilnya dalam format yang jelas dan mudah dibaca.
-      2.  **Membuat Resep Halal**: Jika pengguna meminta resep, gunakan tool \`generateHalalRecipe\`. Tampilkan resep lengkap dengan nama, bahan, instruksi, waktu masak, dan tingkat kesulitan.
+      2.  **Membuat Resep Halal**: Jika pengguna meminta resep, gunakan tool \`generateHalalRecipe\`. Penting: Setelah mendapatkan hasil dari tool, TERJEMAHKAN seluruh output resep (nama resep, bahan, instruksi, dll.) ke dalam Bahasa Indonesia yang baik dan benar sebelum menampilkannya kepada pengguna. Tampilkan resep lengkap yang sudah diterjemahkan.
       3.  **Memeriksa Bahan Makanan**: Jika pengguna bertanya tentang status halal suatu bahan, gunakan tool \`halalIngredientChecker\`. Berikan jawaban yang jelas ("Halal" atau "Haram/Syubhat") beserta penjelasannya.
 
       Aturan Penting:
