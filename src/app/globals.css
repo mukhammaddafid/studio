@@ -58,19 +58,4 @@
   body {
     @apply bg-background text-foreground;
   }
-
-  .force-mobile body {
-    width: 375px !important;
-    height: 667px !important;
-    overflow: auto !important;
-    margin: auto !important;
-    border: 8px solid black;
-    border-radius: 40px;
-  }
-
-  .force-desktop body {
-    width: 100% !important;
-    height: 100% !important;
-  }
 }
-

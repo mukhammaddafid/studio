@@ -13,18 +13,7 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-// --- ViewMode Context ---
-export type ViewMode = 'auto' | 'desktop' | 'mobile';
-
-interface ViewContextType {
-  viewMode: ViewMode;
-  setViewMode: (mode: ViewMode) => void;
-}
-
-const ViewContext = createContext<ViewContextType | undefined>(undefined);
-
-
-// --- Combined Provider ---
+// --- Provider ---
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   // Language state
   const [language, setLanguageState] = useState<Language>('id');
@@ -41,36 +30,9 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     setLanguageState(lang);
   };
 
-  // ViewMode state
-  const [viewMode, setViewModeState] = useState<ViewMode>('auto');
-
-   useEffect(() => {
-    const savedViewMode = localStorage.getItem('kawanmakan-viewmode') as ViewMode;
-    if (savedViewMode) {
-      setViewModeState(savedViewMode);
-    }
-  }, []);
-
-  const setViewMode = (mode: ViewMode) => {
-    localStorage.setItem('kawanmakan-viewmode', mode);
-    setViewModeState(mode);
-  };
-
-  useEffect(() => {
-    document.documentElement.classList.remove('force-mobile', 'force-desktop');
-    if (viewMode === 'mobile') {
-      document.documentElement.classList.add('force-mobile');
-    } else if (viewMode === 'desktop') {
-      document.documentElement.classList.add('force-desktop');
-    }
-  }, [viewMode]);
-
-
   return (
     <LanguageContext.Provider value={{ language, setLanguage }}>
-      <ViewContext.Provider value={{ viewMode, setViewMode }}>
         {children}
-      </ViewContext.Provider>
     </LanguageContext.Provider>
   );
 };
@@ -83,12 +45,3 @@ export const useLanguage = () => {
   }
   return context;
 };
-
-export const useView = () => {
-  const context = useContext(ViewContext);
-  if (context === undefined) {
-    throw new Error('useView must be used within a LanguageProvider');
-  }
-  return context;
-};
-
